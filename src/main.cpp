@@ -15,12 +15,9 @@ void setup() {
 }
 
 void loop() {
-    amoled.fillScreen(TFT_BLACK);
-    amoled.setTextColor(TFT_WHITE);
-    amoled.setCursor(10, 10);
-    amoled.setTextSize(2);
-    amoled.printf("Vbat: %u mV\n", amoled.getBattVoltage());
-    amoled.printf("Charging: %d\n", amoled.isCharging());
-    amoled.printf("BattConn: %d\n", amoled.isBatteryConnect());
+    Serial.printf("Vbat: %u mV | Charging: %d | BattConn: %d\n",
+                  amoled.getBattVoltage(),
+                  amoled.isCharging(),
+                  amoled.isBatteryConnect());
     delay(1000);
 }
